@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}播放 - 影视聚合{% endblock %}
+{% block content %}
+  <section class="play-wrap">
+    <div class="player-col">
+      <video id="player" controls autoplay playsinline></video>
+      <div id="now-playing" class="now-playing">加载中…</div>
+    </div>
+    <aside class="side-col">
+      <div id="info" class="vod-info"></div>
+      <div class="section-title">线路</div>
+      <div id="lines" class="lines"></div>
+      <div class="section-title">选集</div>
+      <div id="episodes" class="episodes"></div>
+    </aside>
+  </section>
+  <input type="hidden" id="qs-source" value="{{ source }}">
+  <input type="hidden" id="qs-vod-id" value="{{ vod_id }}">
+  <input type="hidden" id="qs-line"   value="{{ line }}">
+  <input type="hidden" id="qs-ep"     value="{{ ep }}">
+{% endblock %}
+{% block scripts %}
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <script>App.initPlayPage();</script>
+{% endblock %}

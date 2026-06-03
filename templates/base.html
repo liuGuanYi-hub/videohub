@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}影视聚合{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">🎬 影视聚合</a>
+    <form class="search-form" action="/" method="get">
+      <input id="q" name="q" type="search" placeholder="搜索剧名 / 电影名（如 仙逆、黑袍纠察队）" autocomplete="off" required>
+      <button type="submit">搜索</button>
+    </form>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+  <section id="status" class="status"></section>
+  <section id="results" class="grid" style="display:none"></section>
+
+  {% for cat in categories %}
+  <section class="cat-block" data-cat="{{ cat.key }}">
+    <div class="cat-header">
+      <h2>{{ cat.title }}</h2>
+      <span class="cat-status">加载中…</span>
+    </div>
+    <div class="grid cat-grid"></div>
+  </section>
+  {% endfor %}
+{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <script>App.initSearchPage();</script>
+{% endblock %}
