@@ -60,7 +60,7 @@ static/           CSS / JS
 
 ## 动态系统架构图
 
-![Videohub 动态系统架构图](docs/architecture/dynamic-archify-architecture.svg)
+![Videohub 动态系统架构图](docs/architecture/dynamic-archify-architecture.gif)
 
 - [打开交互式动态架构图](docs/architecture/dynamic-archify-architecture.html)
 - [查看架构源数据](docs/architecture/dynamic-archify-architecture.json)
