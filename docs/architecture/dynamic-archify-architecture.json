@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Videohub",
+    "subtitle": "Multi-source video search and playback hub",
+    "output": "dynamic-archify-architecture.html"
+  },
+  "components": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "Viewer",
+      "sublabel": "Browser",
+      "pos": [
+        20,
+        250
+      ],
+      "size": [
+        140,
+        64
+      ]
+    },
+    {
+      "id": "web",
+      "type": "frontend",
+      "label": "Web UI",
+      "sublabel": "Templates + JS",
+      "pos": [
+        250,
+        250
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "flask",
+      "type": "backend",
+      "label": "Flask App",
+      "sublabel": "Routes + playback",
+      "pos": [
+        480,
+        250
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "aggregate",
+      "type": "backend",
+      "label": "Aggregator",
+      "sublabel": "Parse + rank",
+      "pos": [
+        710,
+        250
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "external",
+      "label": "Video Sources",
+      "sublabel": "Remote providers",
+      "pos": [
+        940,
+        120
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "playback",
+      "type": "cloud",
+      "label": "Playback URL",
+      "sublabel": "Stream handoff",
+      "pos": [
+        940,
+        380
+      ],
+      "size": [
+        160,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Videohub service",
+      "wraps": [
+        "web",
+        "flask",
+        "aggregate"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "user",
+      "to": "web",
+      "label": "search",
+      "variant": "emphasis"
+    },
+    {
+      "from": "web",
+      "to": "flask",
+      "label": "HTTP"
+    },
+    {
+      "from": "flask",
+      "to": "aggregate",
+      "label": "query"
+    },
+    {
+      "from": "aggregate",
+      "to": "sources",
+      "label": "fetch",
+      "fromSide": "top",
+      "toSide": "bottom",
+      "route": "orthogonal-v",
+      "variant": "dashed"
+    },
+    {
+      "from": "flask",
+      "to": "playback",
+      "label": "play",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "orthogonal-v"
+    }
+  ],
+  "cards": []
+}

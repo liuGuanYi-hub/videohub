@@ -57,3 +57,10 @@ static/           CSS / JS
 
 - 仅供个人学习与本地使用；接口为各采集站公开 JSON 接口。
 - 若某采集站失效或新增，编辑 `config.py` 的 `SOURCES` 即可。
+
+## 动态系统架构图
+
+![Videohub 动态系统架构图](docs/architecture/dynamic-archify-architecture.svg)
+
+- [打开交互式动态架构图](docs/architecture/dynamic-archify-architecture.html)
+- [查看架构源数据](docs/architecture/dynamic-archify-architecture.json)
